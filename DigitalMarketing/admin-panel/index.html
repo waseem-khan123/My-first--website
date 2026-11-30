@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Secure MobilegearX store administration."
+    />
+    <title>Store admin — MobilegearX</title>
+    <link rel="icon" type="image/svg+xml" href="../css/Images/mgx-mark.svg" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css?v=2" />
+  </head>
+  <body>
+    <div class="announcement">
+      Thoughtful finds. Great value. Delivered with care.
+    </div>
+    <header class="site-header">
+      <nav class="navbar navbar-expand-lg container">
+        <a class="navbar-brand brand" href="../index.html">
+          <span class="brand-mark">M</span>
+          <span>Mobilegear<span class="brand-accent">X</span></span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="../index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../products.html">Products</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../offers.html">Offers</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../contact.html">Contact</a>
+            </li>
+          </ul>
+          <a class="btn btn-dark nav-cta" href="../products.html">
+            View store ↗
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="eyebrow">Store management</div>
+          <h1>Manage your<br /><span>products.</span></h1>
+          <p>Sign in to add, edit or hide products in your live catalogue.</p>
+        </div>
+      </section>
+
+      <section class="container section-space content-page">
+        <div id="adminNotice" class="admin-notice" role="status" hidden></div>
+
+        <section id="adminAuth" class="admin-auth-card">
+          <div class="admin-brand-header">
+            <img src="../css/Images/mgx-mark.svg" alt="MGX Logo" class="admin-brand-logo" />
+            <div>
+              <div class="eyebrow mb-0">Store administrator</div>
+              <strong class="admin-brand-name">Mobilegear<span>X</span> Admin</strong>
+            </div>
+          </div>
+          <h2>Admin sign in</h2>
+          <p id="authIntro">
+            Sign in with the authorized store admin account.
+          </p>
+          <form id="adminAuthForm">
+            <div class="mb-3">
+              <label for="adminEmail" class="form-label">Admin email</label>
+              <input
+                id="adminEmail"
+                class="form-control"
+                type="email"
+                name="email"
+                autocomplete="username"
+                value="linktomajidkhan@gmail.com"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="adminPassword" class="form-label">Password</label>
+              <input
+                id="adminPassword"
+                class="form-control"
+                type="password"
+                name="password"
+                autocomplete="current-password"
+                minlength="8"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="adminAuthMode" class="form-label">Action</label>
+              <select id="adminAuthMode" class="form-select" name="mode">
+                <option value="signin">Sign in</option>
+                <option value="signup">Create admin account</option>
+              </select>
+            </div>
+            <button class="btn btn-primary-custom w-100" type="submit">
+              Sign in
+            </button>
+          </form>
+          <p class="form-note mt-3 mb-0">
+            Only the authorized email can request admin access. Never share
+            your password.
+          </p>
+        </section>
+
+        <section id="adminPending" class="admin-auth-card" hidden>
+          <div class="eyebrow">Access setup</div>
+          <h2>Admin access is pending</h2>
+          <p>
+            Signed in as <strong id="adminSignedInEmail"></strong>. Your account
+            still needs to be authorized in the database before it can manage
+            products.
+          </p>
+          <p class="form-note">
+            After account confirmation, the project owner must grant this
+            account access in Supabase. Refresh access below when that is done.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <button id="retryAdminAccess" class="btn btn-primary-custom" type="button">
+              Check access again
+            </button>
+            <button class="btn btn-outline-custom" type="button" data-admin-signout>
+              Sign out
+            </button>
+          </div>
+        </section>
+
+        <section id="adminDashboard" class="admin-workspace" hidden>
+          <div class="admin-workspace-top">
+            <div class="admin-brand-header">
+              <img src="../css/Images/mgx-mark.svg" alt="MGX Logo" class="admin-brand-logo" />
+              <div>
+                <div class="eyebrow">MobilegearX Admin</div>
+                <h2>Catalogue management</h2>
+                <p class="mb-0">
+                  Signed in as <strong id="adminWelcomeEmail"></strong>
+                </p>
+              </div>
+            </div>
+            <button class="btn btn-outline-custom" type="button" data-admin-signout>
+              Sign out
+            </button>
+          </div>
+
+          <div class="admin-product-form admin-workflow">
+            <h3 id="productFormTitle">Add a product</h3>
+            <form id="productForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="productName">Product name *</label>
+                  <input
+                    class="form-control"
+                    id="productName"
+                    name="name"
+                    maxlength="120"
+                    required
+                  />
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label" for="productCategory">Category *</label>
+                  <select
+                    class="form-select"
+                    id="productCategory"
+                    name="category"
+                    required
+                  >
+                    <option value="Tech">Tech</option>
+                    <option value="Home">Home</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Lifestyle">Lifestyle</option>
+                  </select>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label" for="productKind">Product type *</label>
+                  <select class="form-select" id="productKind" name="kind">
+                    <option value="resell">Store order</option>
+                    <option value="affiliate">Affiliate</option>
+                  </select>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label" for="productPrice">Price (Rs.) *</label>
+                  <input
+                    class="form-control"
+                    id="productPrice"
+                    name="price"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    required
+                  />
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label" for="productOldPrice">
+                    Old price (optional)
+                  </label>
+                  <input
+                    class="form-control"
+                    id="productOldPrice"
+                    name="old_price"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                  />
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label" for="productTag">Product tag</label>
+                  <input
+                    class="form-control"
+                    id="productTag"
+                    name="tag"
+                    maxlength="40"
+                  />
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label" for="productSortOrder">Display order</label>
+                  <input
+                    class="form-control"
+                    id="productSortOrder"
+                    name="sort_order"
+                    type="number"
+                    min="0"
+                    step="1"
+                    value="0"
+                  />
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="productDescription">
+                    Description *
+                  </label>
+                  <textarea
+                    class="form-control"
+                    id="productDescription"
+                    name="description"
+                    rows="2"
+                    maxlength="500"
+                    required
+                  ></textarea>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="productImageUrl">
+                    Image URL *
+                  </label>
+                  <input
+                    class="form-control"
+                    id="productImageUrl"
+                    name="image_url"
+                    type="url"
+                    placeholder="https://example.com/image.jpg"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="productRetailer">
+                    Retailer (affiliate products)
+                  </label>
+                  <input
+                    class="form-control"
+                    id="productRetailer"
+                    name="retailer"
+                    maxlength="80"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="productAffiliateUrl">
+                    Affiliate URL (optional)
+                  </label>
+                  <input
+                    class="form-control"
+                    id="productAffiliateUrl"
+                    name="affiliate_url"
+                    type="url"
+                    placeholder="https://..."
+                  />
+                </div>
+                <div class="col-12 d-flex flex-wrap gap-4">
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      id="productOffer"
+                      name="offer"
+                      type="checkbox"
+                    />
+                    <label class="form-check-label" for="productOffer">
+                      Show as an offer
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      id="productActive"
+                      name="active"
+                      type="checkbox"
+                      checked
+                    />
+                    <label class="form-check-label" for="productActive">
+                      Visible in the store
+                    </label>
+                  </div>
+                </div>
+                <div class="col-12 d-flex flex-wrap gap-2">
+                  <button id="saveProduct" class="btn btn-primary-custom" type="submit">
+                    Add product
+                  </button>
+                  <button
+                    id="cancelProductEdit"
+                    class="btn btn-outline-custom"
+                    type="button"
+                    hidden
+                  >
+                    Cancel edit
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-table mt-4">
+            <div
+              class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"
+            >
+              <h3>Products</h3>
+              <span class="sample-tag">LIVE CATALOGUE</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-middle">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminProductRows">
+                  <tr>
+                    <td colspan="5" class="text-center py-4">Loading products...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="admin-table mt-4">
+            <div
+              class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"
+            >
+              <h3>Store orders</h3>
+              <button id="refreshOrders" class="btn btn-outline-custom" type="button">
+                Refresh orders
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-middle">
+                <thead>
+                  <tr>
+                    <th>Reference</th>
+                    <th>Received</th>
+                    <th>Customer</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="adminOrderRows">
+                  <tr>
+                    <td colspan="7" class="text-center py-4">Loading orders...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="admin-table mt-4">
+            <div
+              class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"
+            >
+              <h3>Contact messages</h3>
+              <button id="refreshContactMessages" class="btn btn-outline-custom" type="button">
+                Refresh messages
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-middle">
+                <thead>
+                  <tr>
+                    <th>Received</th>
+                    <th>From</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="adminContactRows">
+                  <tr>
+                    <td colspan="4" class="text-center py-4">Loading messages...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <a class="navbar-brand brand footer-brand" href="../index.html">
+              <span class="brand-mark">M</span>
+              <span>Mobilegear<span class="brand-accent">X</span></span>
+            </a>
+            <p class="footer-about">
+              A simple place to discover useful products and everyday favourites.
+            </p>
+          </div>
+          <div class="footer-links">
+            <strong>Explore</strong>
+            <a href="../products.html">Products</a>
+            <a href="../offers.html">Offers</a>
+            <a href="../about.html">About us</a>
+            <a href="../contact.html">Contact</a>
+          </div>
+          <div class="footer-links">
+            <strong>Information</strong>
+            <a href="../returns.html">Returns &amp; refunds</a>
+            <a href="../privacy.html">Privacy policy</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span id="year"></span> MobilegearX.</span>
+          <span>As an Amazon Associate, we may earn from qualifying purchases.</span>
+        </div>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/admin.js"></script>
+  </body>
+</html>
