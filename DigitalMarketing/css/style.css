@@ -1433,6 +1433,31 @@ html {
   font-size: 13px;
   line-height: 1.8;
 }
+#offerProducts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+}
+#offerProducts > div {
+  width: auto;
+  max-width: none;
+  padding-inline: 0;
+}
+@media (min-width: 576px) {
+  #offerProducts > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 12px);
+    justify-self: center;
+  }
+}
+@media (max-width: 575.98px) {
+  #offerProducts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .about-values {
   padding-top: 35px;
 }
@@ -1669,20 +1694,24 @@ html {
 @keyframes homeEnter {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    filter: blur(4px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
+    filter: blur(0);
     transform: translateY(0);
   }
 }
 @keyframes homeImageEnter {
   from {
-    opacity: 0.7;
+    opacity: 0.75;
+    filter: blur(4px);
     transform: scale(1.055);
   }
   to {
     opacity: 1;
+    filter: blur(0);
     transform: scale(1);
   }
 }
@@ -3083,12 +3112,12 @@ html {
 
 @media (prefers-reduced-motion: no-preference) {
   .reveal {
-    filter: blur(7px);
-    transform: translateY(34px) scale(0.985);
+    filter: blur(4px);
+    transform: translateY(28px) scale(0.992);
     transition:
-      opacity 0.8s ease,
-      transform 0.8s cubic-bezier(0.2, 0.75, 0.25, 1),
-      filter 0.8s ease;
+      opacity 0.72s ease,
+      transform 0.72s cubic-bezier(0.2, 0.75, 0.25, 1),
+      filter 0.72s ease;
   }
 
   .reveal.is-visible {
@@ -5021,5 +5050,110 @@ html[data-theme="dark"] .hero-section {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main > section:first-child {
+    animation: pageContentArrive 0.48s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+
+  .navbar .navbar-nav .nav-link {
+    position: relative;
+    transition: color 0.25s ease;
+  }
+
+  .navbar .navbar-nav .nav-link::after {
+    position: absolute;
+    right: 0.25rem;
+    bottom: 5px;
+    left: 0.25rem;
+    height: 1px;
+    background: currentColor;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.28s cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  .navbar .navbar-nav .nav-link:hover::after,
+  .navbar .navbar-nav .nav-link.active::after,
+  .navbar .navbar-nav .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  .product-actions button:active:not(:disabled),
+  .btn-primary-custom:active,
+  .btn-outline-custom:active,
+  .btn-light-custom:active,
+  .nav-cta:active {
+    transform: scale(0.97);
+  }
+
+  .story-section .step-list > div.reveal:nth-child(2),
+  .contact-detail.reveal:nth-of-type(2) {
+    transition-delay: 0.08s;
+  }
+
+  .story-section .step-list > div.reveal:nth-child(3) {
+    transition-delay: 0.16s;
+  }
+
+  .contact-support-band .row > div.reveal:nth-child(2) {
+    transition-delay: 0.08s;
+  }
+
+  .contact-support-band .row > div.reveal:nth-child(3) {
+    transition-delay: 0.16s;
+  }
+
+  .navbar .navbar-collapse.show {
+    animation: navMenuEnter 0.28s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+}
+
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+  .navbar .navbar-nav .nav-link::after {
+    bottom: 2px;
+  }
+}
+
+@media (hover: none) {
+  .product-card:hover,
+  .category-tile:hover,
+  .benefit-card:hover,
+  .process-card:hover,
+  .value-card:hover,
+  .support-card:hover,
+  .offer-info-card:hover,
+  .route-card:hover,
+  .mini-category:hover,
+  .story-image:hover img,
+  .product-card:hover .product-image img,
+  .about-business-visual:hover,
+  .about-business-visual:hover img {
+    transform: none;
+  }
+}
+
+@keyframes pageContentArrive {
+  from {
+    opacity: 0.96;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes navMenuEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-7px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }

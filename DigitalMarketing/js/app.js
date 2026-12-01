@@ -1783,7 +1783,15 @@ renderSocialLinks();
 // Gentle scroll-reveal animation for longer page sections.
 document.addEventListener("DOMContentLoaded", () => {
   const candidates = document.querySelectorAll(
-    ".section-space, .category-tile, .process-card, .benefit-card, .route-card, .offer-info-card, .value-card, .support-card, .info-panel, .admin-table, .home-page #featuredProducts > div",
+    [
+      ".section-space, .category-tile, .process-card, .benefit-card, .route-card",
+      ".offer-info-card, .value-card, .support-card, .info-panel, .admin-table",
+      ".story-image, .step-list > div, .promo-copy, .promo-visual",
+      ".about-business-visual, .about-note, .contact-detail, .contact-form",
+      ".contact-support-band .container > .eyebrow",
+      ".contact-support-band .container > h2",
+      ".home-page #featuredProducts > div",
+    ].join(", "),
   );
   candidates.forEach((el) => el.classList.add("reveal"));
   if ("IntersectionObserver" in window) {
@@ -1796,7 +1804,7 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
       },
-      { threshold: 0.12 },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.12 },
     );
     candidates.forEach((el) => observer.observe(el));
   } else {
