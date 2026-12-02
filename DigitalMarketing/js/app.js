@@ -1804,7 +1804,7 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
       },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.12 },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.01 },
     );
     candidates.forEach((el) => observer.observe(el));
   } else {
