@@ -1,6 +1,6 @@
 const SUPABASE_URL = "https://zjngzcrgwwxevuzuyvjj.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_xxnFQPgGSxItCX_uRQsslg_lkT_twXA";
-const WHATSAPP_CONTACT_NUMBER = "923XXXXXXXXX";
+const WHATSAPP_CONTACT_NUMBER = "923095525699";
 const WHATSAPP_PREFILLED_MESSAGE =
   "Hello! I visited your website and would like to know more about your products.";
 const CURRENCY_STORAGE_KEY = "dm_display_currency";
