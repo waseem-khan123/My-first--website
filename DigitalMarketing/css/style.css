@@ -1800,6 +1800,7 @@ html {
 .cart-toggle svg {
   width: 19px;
   height: 19px;
+  flex-shrink: 0;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
@@ -2925,6 +2926,18 @@ html {
 
   .navbar .cart-toggle > span:not(.cart-count) {
     display: none;
+  }
+
+  .navbar .cart-toggle .cart-count {
+    position: absolute;
+    top: -4px;
+    right: -2px;
+    z-index: 1;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 3px;
+    border: 2px solid var(--white);
+    font-size: 9px;
   }
 
   .navbar .currency-toggle {
