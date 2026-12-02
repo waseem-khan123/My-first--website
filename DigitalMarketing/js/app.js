@@ -1,5 +1,8 @@
 const SUPABASE_URL = "https://zjngzcrgwwxevuzuyvjj.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_xxnFQPgGSxItCX_uRQsslg_lkT_twXA";
+const WHATSAPP_CONTACT_NUMBER = "923XXXXXXXXX";
+const WHATSAPP_PREFILLED_MESSAGE =
+  "Hello! I visited your website and would like to know more about your products.";
 const CURRENCY_STORAGE_KEY = "dm_display_currency";
 const THEME_STORAGE_KEY = "dm_color_theme";
 const USD_EXCHANGE_RATE_URL = "https://open.er-api.com/v6/latest/USD";
@@ -1746,6 +1749,62 @@ function renderSocialLinks() {
     `<nav class="social-links" aria-label="Social media">${icons}</nav>`,
   );
 }
+function setupWhatsAppFloat() {
+  if (/\/admin-panel(?:\/|$)/i.test(window.location.pathname)) return;
+  const footer = document.querySelector(".site-footer");
+  if (!footer || document.querySelector(".whatsapp-float")) return;
+
+  const whatsappChannel = socialChannels.find(
+    (channel) => channel.name === "WhatsApp",
+  );
+  if (!whatsappChannel) {
+    throw new Error("The WhatsApp contact icon is not configured.");
+  }
+
+  const button = document.createElement("a");
+  button.className = "whatsapp-float";
+  button.href = `https://wa.me/${WHATSAPP_CONTACT_NUMBER}?text=${encodeURIComponent(WHATSAPP_PREFILLED_MESSAGE)}`;
+  button.target = "_blank";
+  button.rel = "noopener noreferrer";
+  button.setAttribute("aria-label", "Chat with us on WhatsApp");
+  button.title = "Chat with us on WhatsApp";
+  button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${whatsappChannel.icon}</svg><span>Chat with us</span>`;
+  document.body.append(button);
+
+  const updateFooterVisibility = () => {
+    const bounds = footer.getBoundingClientRect();
+    button.classList.toggle(
+      "is-footer-visible",
+      bounds.top < window.innerHeight && bounds.bottom > 0,
+    );
+  };
+  if ("IntersectionObserver" in window) {
+    const footerObserver = new IntersectionObserver(([entry]) => {
+      button.classList.toggle("is-footer-visible", entry.isIntersecting);
+    });
+    footerObserver.observe(footer);
+  } else {
+    updateFooterVisibility();
+    window.addEventListener("scroll", updateFooterVisibility, {
+      passive: true,
+    });
+    window.addEventListener("resize", updateFooterVisibility);
+  }
+
+  const cartToast = document.getElementById("cartToast");
+  if (cartToast && "MutationObserver" in window) {
+    const cartToastObserver = new MutationObserver(() => {
+      button.classList.toggle(
+        "is-raised",
+        cartToast.classList.contains("is-visible"),
+      );
+    });
+    cartToastObserver.observe(cartToast, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+  }
+}
 function normalizeNavPath(pathname) {
   let clean = String(pathname || "/").toLowerCase();
   clean = clean.replace(/\/index\.html$/i, "/");
@@ -1780,6 +1839,7 @@ function setupActiveNavLinks() {
 }
 setupActiveNavLinks();
 renderSocialLinks();
+setupWhatsAppFloat();
 // Gentle scroll-reveal animation for longer page sections.
 document.addEventListener("DOMContentLoaded", () => {
   const candidates = document.querySelectorAll(
